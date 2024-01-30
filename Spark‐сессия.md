@@ -11,3 +11,10 @@ spark = SparkSession \
     .appName("Python Spark SQL basic example") \ # задаём название нашего Spark-приложения
     .getOrCreate()  
 ```
+Чтобы соблюдать обратную совместимость с более ранними версиями, функционал SparkContext оставили. Обращаться к нему можно так:
+```{ .python}
+spark_context = spark_session._sc
+spark_context = spark_session.sparkContext 
+```
+При запуске в локальном режиме, при установленной библиотеке pyspark проблем не возникает, так как нет сложной кластерной системы — всё выполняется на локальном компьютере.
+
